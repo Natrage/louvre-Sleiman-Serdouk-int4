@@ -1,0 +1,36 @@
+{
+    "detective": {
+        "name": "adam",
+        "chapter": 3,
+        "score": 10,
+        "identified_suspects": [],
+        "found_clues": [
+            "C01"
+        ]
+    },
+    "context": {
+        "interrogated": []
+    },
+    "truth": {
+        "main_culprit": "V06",
+        "accomplice": "E02",
+        "case_type": "thief_with_accomplice",
+        "innocent": null,
+        "initial_theft_value": 20600000,
+        "base_scores": {
+            "V01": 15,
+            "V02": 10,
+            "V03": 29,
+            "V04": 7,
+            "V05": 6,
+            "V06": 28,
+            "V07": 30,
+            "E01": 26,
+            "E02": 9,
+            "E03": 24,
+            "E04": 25,
+            "E05": 23
+        }
+    },
+    "saved_at": "03/12/2026 22:32:24"
+}
