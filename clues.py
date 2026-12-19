@@ -23,4 +23,5 @@ def choose_clues(case_type) :
     return clues
 
 def _targets(role, truth) :
-    
+    implicated = []
+    cleared = []
