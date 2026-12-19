@@ -27,15 +27,47 @@ def title() :
     print()
     print("   \033[38;5;208mThe Louvre Mystery\033[0m")
     print()
-    time.sleep(1)
+    time.sleep(3)
     print("Louvre, Paris. \033[33m2:00 AM\033[0m when the director discovers that \033[31m4 major jewels\033[0m disappeared from the Apollo Galery...")
-
-
-title()
-
 
 def main() :
     title()
+    time.sleep(5)
     username = input('Before we begin, what is your \033[35mname\033[0m ? :')
+    print("Saving.",end="")
+    detective = {
+        "name" : username,
+        "chapter" : 1,
+        "score" : 0,
+        "identified_suspects" : [],
+        "found_clues" : []
+    }
+    time.sleep(1)
+    print(".",end="")
+    time.sleep(1)
+    print(".",end="\n")
+    time.sleep(1)
+    print("\033[32mSaved !\033[0m")
+    print()
+    print()
+    time.sleep(1)
+    print("Dring, ", end="")
+    time.sleep(1)
+    print("Dring !", end="\n")
+    time.sleep(1)
+    print(".",end="")
+    time.sleep(1)
+    print(".", end="")
+    time.sleep(1)
+    print(".", end="")
+    time.sleep(1)
+    print("Hello, mister or miss",detective['name'],"?")
+    time.sleep(3)
+    print("Yes it's the director of the Louvre on the phone, I am calling you for a serious problem")
+    time.sleep(5)
+    print("Well.. How to explain... I may think some jewels from the Appolo Galery got stolen...")
+    time.sleep(6)
+    print("Will you come and investigate to find the culprit and the jewels ?")
 
+main()
 
