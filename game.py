@@ -67,6 +67,7 @@ def _chapter1(detective, context, truth) :
     for i in range(35) :
         print("=",end='')
     print()
+    print()
     print("CHAPTER 1 - DISCOVERY OF THE THEFT")
     for i in range(35):
         print("=", end='')
