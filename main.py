@@ -69,5 +69,5 @@ def main() :
     print("Will you come and investigate to find the culprit and the jewels ? »")
 
 main()
-
+game()
 

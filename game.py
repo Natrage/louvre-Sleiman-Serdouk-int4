@@ -1,8 +1,10 @@
 import random
 import time
 import clues
+import investigation
 import utils
 import savegame
+import mini_games
 
 
 def press_enter() :
@@ -56,7 +58,9 @@ def _display_status(detective, truth)  :
     print("Identified suspects(",len(detective['identified_suspects']),"/",len(names),") :",",".join(detective['found_clues']))
     print('Clues found (',len(detective['found_clues']),'/',len(clue),') :',",".join(names))
 
-#def _collect_clue(detective, code, truth)
+def _collect_clue(detective, code, truth) :
+    if (code in clues.choose_clues(truth["case_type"])) and (code not in detective["found_clues"]):
+        detective["found_clues"].append(code)
 
 def _chapter1(detective, context, truth) :
     data_st = utils.load_file('stolen_items.json')
@@ -88,25 +92,79 @@ def _chapter1(detective, context, truth) :
     time.sleep(4)
     press_enter()
 
-#def _chapter2(detective, context, truth) :
+def _chapter2(detective, context, truth) :
+    for i in range(35):
+        print("=", end='')
+    print("CHAPTER 2 - CRIME SCENE INSPECTION")
+    for i in range(35):
+        print("=", end='')
+    time.sleep(1)
+    print()
+    print("The scene is sealed off with police tape. You examine the display cases: the locks of ",end="")
+    stol = utils.load_file('stolen_items.json')
+    for itm in stol :
+        print(itm['display_case'], end=',')
+    print('show recent micro-scratches, and the alarm system was disabled from 11:52.PM to 12:01.AM.')
+    time.sleep(0.5)
+    _collect_clue(detective, "C01", truth)
+    print('[+ Clue C01 added to your file]')
+    time.sleep(0.5)
+    print("Only someone who knew the maintenance code could have done this.")
+    time.sleep(1)
+    print("The director gives you access : « Open the camera room to review last night's recordings. »")
+    time.sleep(1)
+    print(" --- LOGIC PUZZLE ---")
+    mini_games.logic_puzzle(detective)
+    print()
+    detective['chapter'] = 3
+    press_enter()
 
-#def _chapter3(detective, context, truth) :
+def _chapter3(detective, context, truth) :
+    for i in range(35):
+        print("=", end='')
+    print("CHAPTER 3 - DISCOVERY OF THE THEFT")
+    for i in range(35):
+        print("=", end='')
+    time.sleep(1)
+    print('Seven visitors were in the museum during the night :')
+    time.sleep(1)
+    visitors = utils.load_file('visitors.json')
+    employees = utils.load_file('employees.json')
+    for elt in visitors :
+        print(elt['code'],"-", elt['name'], "(",elt['role'],")",end="\n")
+    time.sleep(3.5)
+    print('Five employees were on duty :')
+    time.sleep(1)
+    for elt in employees :
+        print(elt['code'], "-", elt['name'], "(", elt['role'], ")", end="\n")
+    time.sleep(2.5)
+    print("Question the people one by one. Type a code (V01 to V07, E01 to E05), 'help' to show the list again, or 'next' to move on to the next chapter.")
+    investigation.interrogate(detective, code, truth, context)
+    print("Before you leave the museum, a guard hands you the night log found on a USB stick in the security office. \n")
+    time.sleep(0.5)
+    _collect_clue(detective, "C03", truth)
+    print("[+ Clue C03 added to your file] \n")
+    time.sleep(0.7)
+    print(" --- KEYWORD ---")
+    mini_games.keywords(detective)
+    print()
+    detective['chapter'] = 4
+    press_enter()
 
 def start_investigation(detective) :
     if savegame.check() :
         print('There is an available save, resume ?')
         pressed = input('Press Enter to restore the save or B to erase and create a new save :')
         if pressed == '' :
-            detective, context, truth = savegame.load()
-            if detective['chapter'] == 1 :
-                _chapter1(detective, context, truth)
-            elif detective['chapter'] == 2:
-                _chapter2(detective, context, truth)
-            elif detective['chapter'] == 3:
-                _chapter3(detective, context, truth)
-
+            while detective['chapter'] =< 3 :
+                detective, context, truth = savegame.load()
+                if detective['chapter'] == 1 :
+                    _chapter1(detective, context, truth)
+                elif detective['chapter'] == 2:
+                    _chapter2(detective, context, truth)
+                elif detective['chapter'] == 3:
+                    _chapter3(detective, context, truth)
         else :
             savegame.erase()
-
     else :
         main()
