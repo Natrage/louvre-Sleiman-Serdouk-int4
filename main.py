@@ -30,8 +30,9 @@ def title() :
 def main() :
     title()
     time.sleep(5)
-    game.start_investigation(None)
     username = input('Before we begin, what is your \033[35mname\033[0m ? :')
+    while username == '' :
+        username = input()
     print("Saving.",end="")
     detective = {
         "name" : username,
@@ -40,7 +41,6 @@ def main() :
         "identified_suspects" : [],
         "found_clues" : []
     }
-    savegame.save(detective)
     time.sleep(1)
     print(".",end="")
     time.sleep(1)
@@ -67,7 +67,9 @@ def main() :
     print("Well.. How to explain... I may think some jewels from the Appolo Galery got stolen...")
     time.sleep(6)
     print("Will you come and investigate to find the culprit and the jewels ? »")
+    game.press_enter()
+    game.start_investigation(detective)
 
 main()
-game()
+
 

@@ -4,21 +4,21 @@ def choose_clues(case_type) :
     data = utils.load_file('clues.json')
     clues = []
     if case_type == 'fake_theft' :
-        clues.append(data['C01'])
-        clues.append(data['C07'])
-        clues.append(data['C09'])
-        clues.append(data['C010'])
+        clues.append('C01')
+        clues.append('C07')
+        clues.append('C09')
+        clues.append('C010')
 
     elif case_type == 'frame_up' :
-        clues.append(data['C08'])
+        clues.append('C08')
     else :
-        clues.append(data['C01'])
-        clues.append(data['C02'])
-        clues.append(data['C03'])
-        clues.append(data['C04'])
-        clues.append(data['C05'])
-        clues.append(data['C06'])
-        clues.append(data['C07'])
+        clues.append('C01')
+        clues.append('C02')
+        clues.append('C03')
+        clues.append('C04')
+        clues.append('C05')
+        clues.append('C06')
+        clues.append('C07')
     return clues
 
 def _targets(role, truth) :

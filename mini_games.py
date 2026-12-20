@@ -26,9 +26,9 @@ def logic_puzzle(detective) :
     success = False
     puzzle = _load_puzzle('P01')
     while attemps < 3 and not success :
-        answer = input(puzzle['question'])
-        if attemps == 2 :
+        if attemps == 2:
             print(puzzle['hint'])
+        answer = input(puzzle['question'])
         if answer == puzzle['answer'] :
             success = True
         attemps += 1
