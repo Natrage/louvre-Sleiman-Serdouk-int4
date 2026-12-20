@@ -32,27 +32,12 @@ def inspect_scene(detective, truth):
         print("You did not find any new clue here.")
 
 
-def interrogate(detective,code, context, truth):
-    print("\n--- Interrogation Room ---")
-    visitors = utils.load_file("visitors.json")
-    employees = utils.load_file("employees.json")
-    all_people = visitors + employees
-
-    for i in range(len(all_people)):
-        p = all_people[i]
-        print(i + 1, "-", p["name"], "(", p["code"], ")")
-
-    choice = input("Choose a person number to interrogate: ").strip()
-    if not choice.isdigit():
-        print("Invalid choice.")
-        return
-    index = int(choice) - 1
-    if index < 0 or index >= len(all_people):
-        print("Invalid choice.")
+def interrogate(detective, code, truth, context):
+    person = _find_person(code)
+    if person == {}:
+        print("Character not found.")
         return
 
-    person = all_people[index]
-    code = person["code"]
     print("\nYou interrogate", person["name"], "...")
     time.sleep(1)
 
@@ -76,6 +61,7 @@ def interrogate(detective,code, context, truth):
         print(person["name"], "gives a calm and consistent testimony.")
 
     detective["score"] = detective["score"] + 5
+
 
 
 def accuse(detective, truth):
