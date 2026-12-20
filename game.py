@@ -129,6 +129,7 @@ def _chapter3(detective, context, truth) :
     print("CHAPTER 3 - DISCOVERY OF THE THEFT")
     for i in range(35):
         print("=", end='')
+    print()
     time.sleep(1)
     print('Seven visitors were in the museum during the night :')
     time.sleep(1)
