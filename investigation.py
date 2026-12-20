@@ -63,6 +63,7 @@ def interrogate(detective, code, truth, context):
     detective["score"] = detective["score"] + 5
 
 
+
 def accuse(detective, truth):
     print("\n--- Final Accusation ---")
     case_type = truth["case_type"]
