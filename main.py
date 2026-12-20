@@ -1,13 +1,13 @@
-import json
 import time
-import os
+import savegame
+import game
+import utils
 
 def title() :
     for i in range(30) :
         print("=",end="")
     print()
     print()
-
     for i in range(1, 6 + 1):
         print("  ", end="")
         print("  " * (6 - i), end="")
@@ -17,12 +17,9 @@ def title() :
             else:
                 print("\033[38;5;208m - *\033[0m", end="")
         print(end="\n")
-
     print()
-
     for i in range(30):
         print("=", end="")
-
     print()
     print()
     print("   \033[38;5;208mThe Louvre Mystery\033[0m")
@@ -33,6 +30,7 @@ def title() :
 def main() :
     title()
     time.sleep(5)
+    game.start_investigation(None)
     username = input('Before we begin, what is your \033[35mname\033[0m ? :')
     print("Saving.",end="")
     detective = {
@@ -42,6 +40,7 @@ def main() :
         "identified_suspects" : [],
         "found_clues" : []
     }
+    savegame.save(detective)
     time.sleep(1)
     print(".",end="")
     time.sleep(1)
@@ -70,4 +69,5 @@ def main() :
     print("Will you come and investigate to find the culprit and the jewels ? »")
 
 main()
+
 

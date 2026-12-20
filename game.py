@@ -1,9 +1,8 @@
 import random
-import json
 import time
 import clues
-import main
 import utils
+import savegame
 
 
 def press_enter() :
@@ -12,12 +11,9 @@ def press_enter() :
         enter = input('')
 
 def generate_game() :
-    with open('visitors.json', 'r', encoding='utf-8') as f1:
-        data_v = json.load(f1)
-    with open('employees.json', 'r', encoding='utf-8') as f2:
-        data_e = json.load(f2)
-    with open('stolen_items.json', 'r', encoding='utf-8') as f3:
-        data_i = json.load(f3)
+    data_v = utils.load_file("visitors.json")
+    data_e = utils.load_file('employees.json')
+    data_i = utils.load_file('stolen_items.json')
     truth = {}
     suspicion_score = {}
     value = 0
@@ -40,19 +36,16 @@ def generate_game() :
         suspicion_score[i] = random.randint(5, 31)
     for j in data_v['code'] :
         suspicion_score[j] = random.randint(5, 31)
-    truth['base_score'] = suspicion_score
+    truth['base_scores'] = suspicion_score
     for e in data_i['estimated_value'] :
         value += e['estimated_value']
     truth['initial_theft_value'] = value
-    with open('savegame.json', 'r+', encoding='utf-8') as f4:
-        data_s = json.load(f4)
-        data_s['truth'] = truth
-        json.dump(data_s, f4, indent=4)
+    utils.write_json(truth, 'game_truth.json')
+    return truth
 
 def _display_status(detective, truth)  :
     names = []
-    with open('visitors.json', 'r', encoding='utf-8') as f1:
-        data_v = json.load(f1)
+    data_v = utils.load_file('visitors.json')
     clue = clues.choose_clues(truth)
     for i in detective['identified_suspects'] :
         for j in data_v['code'] :
@@ -66,8 +59,7 @@ def _display_status(detective, truth)  :
 #def _collect_clue(detective, code, truth)
 
 def _chapter1(detective, context, truth) :
-    with open('stolen_items.json', 'r', encoding='utf-8') as f1:
-        data_st = json.load(f1)
+    data_st = utils.load_file('stolen_items.json')
     for i in range(35) :
         print("=",end='')
     print("CHAPTER 1 - DISCOVERY OF THE THEFT")
@@ -101,10 +93,20 @@ def _chapter1(detective, context, truth) :
 #def _chapter3(detective, context, truth) :
 
 def start_investigation(detective) :
-    if detective != None :
+    if savegame.check() :
         print('There is an available save, resume ?')
-        pressed = input('Press enter to restore the save or b to erase and create a new save :')
+        pressed = input('Press Enter to restore the save or B to erase and create a new save :')
         if pressed == '' :
+            detective, context, truth = savegame.load()
+            if detective['chapter'] == 1 :
+                _chapter1(detective, context, truth)
+            elif detective['chapter'] == 2:
+                _chapter2(detective, context, truth)
+            elif detective['chapter'] == 3:
+                _chapter3(detective, context, truth)
+
+        else :
+            savegame.erase()
 
     else :
-        main.main()
+        main()
