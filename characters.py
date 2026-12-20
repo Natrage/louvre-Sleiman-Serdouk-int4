@@ -9,6 +9,5 @@ def _read_characters(file_name):
         L.append(info)
     return tuple(L)
 
-
 VISITORS = _read_characters("visitors.json")
 EMPLOYEES = _read_characters("employees.json")
