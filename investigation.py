@@ -32,7 +32,7 @@ def inspect_scene(detective, truth):
         print("You did not find any new clue here.")
 
 
-def interrogate(detective, context, truth):
+def interrogate(detective,code, context, truth):
     print("\n--- Interrogation Room ---")
     visitors = utils.load_file("visitors.json")
     employees = utils.load_file("employees.json")
