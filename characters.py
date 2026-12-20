@@ -11,3 +11,4 @@ def _read_characters(file_name):
 
 VISITORS = _read_characters("visitors.json")
 EMPLOYEES = _read_characters("employees.json")
+

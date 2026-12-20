@@ -39,3 +39,4 @@ def erase():
     }
     write_json(vide, "savegame.json")
 
+

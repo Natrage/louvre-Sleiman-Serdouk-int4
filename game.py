@@ -188,3 +188,4 @@ def start_investigation(detective):
     """else:
         _chapter6(detective, context, truth)
         savegame.erase()"""
+

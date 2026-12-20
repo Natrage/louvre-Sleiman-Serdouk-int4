@@ -130,3 +130,4 @@ def generate_report(detective, truth):
     content = "\n".join(lines)
     utils.replace_report(content)
     print("\nFinal report saved to data/final_report.txt.")
+

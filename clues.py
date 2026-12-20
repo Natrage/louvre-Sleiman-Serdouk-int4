@@ -93,3 +93,4 @@ def display_scores(detective, truth) :
     for names in dicto :
         print(names, ":", dict[names], "/100")
 
+
