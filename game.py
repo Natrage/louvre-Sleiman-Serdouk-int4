@@ -67,6 +67,7 @@ def _chapter1(detective, context, truth) :
     for i in range(35) :
         print("=",end='')
     print()
+    print()
     print("CHAPTER 1 - DISCOVERY OF THE THEFT")
     for i in range(35):
         print("=", end='')
@@ -143,8 +144,8 @@ def _chapter3(detective, context, truth) :
     for elt in employees :
         print(elt['code'], "-", elt['name'], "(", elt['role'], ")", end="\n")
     time.sleep(2.5)
-    print("Question the people one by one. Type a code (V01 to V07, E01 to E05), 'help' to show the list again, or 'next' to move on to the next chapter.")
-    investigation.interrogate(detective, code, truth, context)
+    code = input("Question the people one by one. Type a code (V01 to V07, E01 to E05), 'help' to show the list again, or 'next' to move on to the next chapter.")
+    investigation.interrogate(detective, code, truth,context)
     print("Before you leave the museum, a guard hands you the night log found on a USB stick in the security office. \n")
     time.sleep(0.5)
     _collect_clue(detective, "C03", truth)
