@@ -61,13 +61,13 @@ def main() :
     time.sleep(1)
     print(".", end="")
     time.sleep(1)
-    print("Hello, mister or miss",detective['name'],"?")
+    print("« Hello, detective",detective['name'],"?")
     time.sleep(3)
     print("Yes it's the director of the Louvre on the phone, I am calling you for a serious problem")
     time.sleep(5)
     print("Well.. How to explain... I may think some jewels from the Appolo Galery got stolen...")
     time.sleep(6)
-    print("Will you come and investigate to find the culprit and the jewels ?")
+    print("Will you come and investigate to find the culprit and the jewels ? »")
 
 main()
 

@@ -25,3 +25,5 @@ def choose_clues(case_type) :
 def _targets(role, truth) :
     implicated = []
     cleared = []
+    data = json.load(truth)
+
