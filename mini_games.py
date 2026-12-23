@@ -45,7 +45,7 @@ def keywords(detective) :
     success = False
     puzzle = _load_puzzle('P02')
     while attemps < 3 and not success:
-        answer = input(puzzle['question'])
+        answer = input(puzzle['text'])
         if attemps == 2:
             print(puzzle['hint'])
         if _normalize(answer) == puzzle['answer']:
@@ -57,5 +57,6 @@ def keywords(detective) :
     else:
         detective['score'] -= 10
         return False
+
 
 

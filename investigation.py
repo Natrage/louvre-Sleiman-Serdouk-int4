@@ -53,9 +53,9 @@ def interrogate(detective, code, truth, context):
 
     if code == truth["main_culprit"]:
         print(person["name"], "seems very nervous and avoids your eyes.")
-    elif code == truth["accomplice"]:
+    elif code == truth.get("accomplice"):
         print(person["name"], "contradicts the alarm log.")
-    elif code == truth["innocent"]:
+    elif code == truth.get("innocent"):
         print(person["name"], "looks confused and says someone framed them.")
     else:
         print(person["name"], "gives a calm and consistent testimony.")
@@ -66,7 +66,7 @@ def interrogate(detective, code, truth, context):
 
 def accuse(detective, truth):
     print("\n--- Final Accusation ---")
-    case_type = truth["case_type"]
+    case_type = truth["case"]
     if case_type == "fake_theft":
         confirm = input("Do you think this is a fake theft? (yes/no): ").strip().lower()
         if confirm == "yes":
