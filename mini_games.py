@@ -1,3 +1,4 @@
+import time
 import utils
 
 def _load_puzzle(identifier) :
@@ -34,10 +35,19 @@ def logic_puzzle(detective) :
         attemps += 1
     if success :
         detective['score'] += 10
+        print('Bip !')
+        time.sleep(0.5)
+        print('The door of the camera room opens itself. ')
+        time.sleep(1)
+        print("« Well done detective ! Let's go inside. »")
+        time.sleep(1)
+        print('+10')
         return True
     else :
         detective['score'] -= 10
-        print('You lost your patience trying to find the three-digit code and forced the door with a crowbar, which makes you dumb in front of the director... -10')
+        print('You lost your patience trying to find the three-digit code and forced the door with a crowbar, which makes you dumb in front of the director...')
+        time.sleep(1)
+        print('-10 pts')
         return False
 
 def keywords(detective) :
@@ -58,5 +68,34 @@ def keywords(detective) :
         detective['score'] -= 10
         return False
 
-
+def inconsistency(detective, truth) :
+    success = False
+    puzzle = _load_puzzle('P03')
+    attemps = 0
+    for elt in puzzle :
+        if puzzle[elt['type']] == truth['case'] :
+            while attemps < 3 and not success:
+                print(puzzle[elt['question']])
+                time.sleep(1)
+                time.sleep(0.5)
+                for key,val in puzzle[elt['choices']].items() :
+                    print(key, ":", val )
+                time.sleep(3.7)
+                answer = input("Choose the good answer between A, B and C : ")
+                attemps += 1
+                if _normalize(answer) == puzzle[elt['correct_answer']]:
+                    success = True
+                else :
+                    detective['score'] -= 3
+                    print('Wrong, try again')
+                    if attemps == 2 :
+                        print('The director begins to interrogate your logic...')
+            if success :
+                detective['score'] += 10
+                print('+ 10 pts')
+                return True
+            else :
+                print('The director helps you. You start to feel stupid in front of him...')
+                print('-9 pts in total')
+                return False
 
