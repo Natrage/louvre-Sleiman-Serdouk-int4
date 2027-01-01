@@ -130,7 +130,6 @@ def timeline(detective) :
             if char in "abcdef" :
                 lower(char)
                 asn += char
-            else
         attemps += 1
         if _normalize(asn) == "abcdef" :
             success = True
