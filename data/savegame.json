@@ -1,6 +1,34 @@
 {
-  "detective": null,
-  "context": null,
-  "truth": null,
-  "saved_at": null
+    "detective": {
+        "name": "J",
+        "chapter": 4,
+        "score": 20,
+        "identified_suspects": [],
+        "found_clues": [
+            "C01"
+        ]
+    },
+    "context": {
+        "interrogated": []
+    },
+    "truth": {
+        "case": "fake_theft",
+        "main_culprit": null,
+        "base_scores": {
+            "E01": 18,
+            "E02": 14,
+            "E03": 15,
+            "E04": 21,
+            "E05": 20,
+            "V01": 27,
+            "V02": 9,
+            "V03": 24,
+            "V04": 16,
+            "V05": 9,
+            "V06": 10,
+            "V07": 13
+        },
+        "initial_theft_value": 20600000
+    },
+    "saved_at": "28/12/2026 17:35:10"
 }

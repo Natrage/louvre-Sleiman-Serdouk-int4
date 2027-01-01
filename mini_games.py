@@ -99,3 +99,49 @@ def inconsistency(detective, truth) :
                 print('-9 pts in total')
                 return False
 
+def timeline(detective) :
+    attemps = 0
+    success = False
+    puzzle = _load_puzzle('P04')
+    print(puzzle[elt['title']])
+    time.sleep(1)
+    print()
+    time.sleep(1)
+    even = random.shuffle[puzzle['events']]
+    for letters in puzzle['events'] :
+        print('Letter',letters['letter'],':')
+        for evens in puzzle['events'] :
+            print(evens['event'])
+            time.sleep(2)
+    print()
+    print('Put the events displayed on the right order : ')
+    time.sleep(1)
+    while attemps < 3 and not success :
+        if attemps == 2 :
+            print(puzzle[['hint']])
+            time.sleep(1)
+            print("The director checks his watch...")
+            time.sleep(0.5)
+        answer = input()
+        asn = ""
+        while _normalize(char) in "ghijklmnopqrstuvwxyz" :
+            answer = input('not a valid letter, try again : ')
+        for char in answer :
+            if char in "abcdef" :
+                lower(char)
+                asn += char
+            else
+        attemps += 1
+        if _normalize(asn) == "abcdef" :
+            success = True
+        else :
+            detective['score'] -= 3
+            print('Wrong, try again')
+    if success :
+        detective['score'] += 10
+        print('+10 pts')
+        return True
+    else :
+        print('-9 pts in total')
+        return False
+
